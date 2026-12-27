@@ -3,217 +3,640 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chandan Kumar | AI & ML Engineer</title>
+  <title>Chandan Kumar — AI & ML Engineer</title>
+  <meta name="description" content="Portfolio of Chandan Kumar, AI & ML Engineer building intelligent RAG systems, LangGraph agents, and full-stack ML applications." />
+
+  <!-- Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
           colors: {
-            ghDark: '#0D1117',
-            ghCard: '#161B22',
-            ghBorder: '#30363D',
-            ghBlue: '#58A6FF',
-            ghAccent: '#1F6FEB',
-          }
-        }
-      }
-    }
+            obsidian: '#05070B',
+            surface: '#0B101B',
+            accentCyan: '#38BDF8',
+            accentIndigo: '#818CF8',
+            accentViolet: '#A78BFA',
+          },
+        },
+      },
+    };
   </script>
-</head>
-<body class="bg-ghDark text-gray-200 font-sans antialiased selection:bg-ghAccent selection:text-white">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-ghDark/80 backdrop-blur-md border-b border-ghBorder">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="text-lg font-bold tracking-tight text-white">
-        Chandan<span class="text-ghBlue">.dev</span>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #05070B;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle masked grid overlay */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    /* Ambient drifting aurora orbs */
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -25px) scale(1.06); }
+      66% { transform: translate(-25px, 20px) scale(0.95); }
+    }
+    .orb-1 { animation: drift 16s ease-in-out infinite; }
+    .orb-2 { animation: drift 20s ease-in-out infinite reverse; }
+
+    /* Hero subtle entrance */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-enter-delay { opacity: 0; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cursor-tracking spotlight card */
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.72), rgba(9, 13, 22, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.13),
+        rgba(129, 140, 248, 0.06) 35%,
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover {
+      border-color: rgba(129, 140, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Gradient heading text shimmer */
+    .gradient-text {
+      background: linear-gradient(110deg, #F8FAFC 10%, #38BDF8 45%, #818CF8 75%, #C084FC 95%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* Infinite tech marquee */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #05070B; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(129, 140, 248, 0.5); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accentIndigo/40 selection:text-white">
+
+  <!-- Ambient Background Layers -->
+  <div class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+    <div class="orb-1 absolute -top-40 left-[12%] h-[420px] w-[420px] rounded-full bg-cyan-500/15 blur-[120px]"></div>
+    <div class="orb-2 absolute top-[18%] right-[8%] h-[380px] w-[380px] rounded-full bg-indigo-500/20 blur-[130px]"></div>
+    <div class="absolute bottom-0 left-[35%] h-[320px] w-[480px] rounded-full bg-violet-600/10 blur-[130px]"></div>
+  </div>
+  <div class="fixed inset-0 -z-10 bg-grid pointer-events-none"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-3xl mx-auto flex items-center justify-between rounded-full border border-white/10 bg-obsidian/70 px-5 py-2.5 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+      <a href="#" class="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-white">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        </span>
+        chandan<span class="text-accentCyan">.dev</span>
       </a>
-      <nav class="hidden sm:flex gap-6 text-sm text-gray-400">
+
+      <div class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-400">
         <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#stack" class="hover:text-white transition">Tech Stack</a>
-        <a href="#education" class="hover:text-white transition">Education</a>
+        <a href="#stack" class="hover:text-white transition">Stack</a>
+        <a href="#journey" class="hover:text-white transition">Journey</a>
         <a href="#contact" class="hover:text-white transition">Contact</a>
-      </nav>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2">
+        <a href="resume.pdf" download="Chandan_Kumar_Resume.pdf" class="rounded-full bg-white text-obsidian px-3.5 py-1.5 text-xs font-semibold hover:bg-slate-200 transition">
+          Resume
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" aria-label="Toggle navigation" class="sm:hidden text-slate-300 hover:text-white p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden sm:hidden max-w-3xl mx-auto mt-2 rounded-2xl border border-white/10 bg-obsidian/95 p-4 backdrop-blur-xl shadow-2xl">
+      <div class="flex flex-col gap-3 text-sm text-slate-300">
+        <a href="#projects" class="hover:text-white py-1">Projects</a>
+        <a href="#stack" class="hover:text-white py-1">Tech Stack</a>
+        <a href="#journey" class="hover:text-white py-1">Journey</a>
+        <a href="#contact" class="hover:text-white py-1">Contact</a>
+        <a href="resume.pdf" download="Chandan_Kumar_Resume.pdf" class="mt-2 text-center rounded-xl bg-white text-obsidian py-2 font-semibold">
+          Download Resume
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-6">
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-36">
 
-    <!-- Hero Section -->
-    <section class="py-20 sm:py-28 flex flex-col items-start">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-ghCard border border-ghBorder text-ghBlue mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Open to AI / ML Internships & Full-Time Roles
-      </span>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-        Hi, I'm Chandan Kumar.<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-ghBlue to-indigo-400">
-          AI & ML Engineer.
-        </span>
-      </h1>
-      <p class="mt-6 text-lg text-gray-400 max-w-2xl leading-relaxed">
-        I design and build intelligent <strong class="text-gray-200">RAG systems</strong>,
-        <strong class="text-gray-200">LangGraph agents</strong>, and end-to-end
-        <strong class="text-gray-200">full-stack ML applications</strong> using Python, PyTorch, and ChromaDB.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a href="#projects" class="px-6 py-3 rounded-lg bg-ghAccent hover:bg-blue-600 text-white font-medium text-sm transition">
-          View Projects
-        </a>
-        <a href="resume.pdf" download="Chandan_Kumar_Resume.pdf" class="px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm transition">
-          Download Resume
-        </a>
-        <a href="https://github.com/ChandanGhub" target="_blank" class="px-6 py-3 rounded-lg bg-ghCard hover:bg-gray-800 border border-ghBorder text-gray-200 font-medium text-sm transition">
-          GitHub Profile
-        </a>
-        <a href="https://linkedin.com/in/chandan1500" target="_blank" class="px-6 py-3 rounded-lg bg-ghCard hover:bg-gray-800 border border-ghBorder text-gray-200 font-medium text-sm transition">
-          LinkedIn
-        </a>
+    <!-- HERO SECTION -->
+    <section class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-20 sm:pb-28">
+      <!-- Left Content -->
+      <div class="lg:col-span-7 hero-enter">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-3.5 py-1.5 text-xs font-medium text-emerald-300 mb-6">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Open to AI / ML Internships &amp; Engineering Roles
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+          Building intelligent<br />
+          <span class="gradient-text">AI &amp; RAG systems</span><br />
+          that ship.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
+          Hi, I'm <span class="text-white font-medium">Chandan Kumar</span> — an AI &amp; ML Engineer crafting hybrid retrieval pipelines, <span class="text-slate-200">LangGraph</span> agent workflows, and end-to-end machine learning web apps.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#projects" class="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(56,189,248,0.28)] hover:shadow-[0_0_36px_rgba(129,140,248,0.45)] transition">
+            Explore Projects
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <a href="resume.pdf" download="Chandan_Kumar_Resume.pdf" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-5 py-3 text-sm font-medium text-white backdrop-blur transition">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+            Download Resume
+          </a>
+
+          <div class="flex items-center gap-2 pl-1">
+            <a href="https://github.com/ChandanGhub" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.06.78 2.13v3.16c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/chandan1500" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-slate-300 hover:text-white transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Frosted Glass Code Card -->
+      <div class="lg:col-span-5 hero-enter-delay">
+        <div class="relative">
+          <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500/20 via-indigo-500/20 to-violet-500/20 blur-xl"></div>
+          <div class="spotlight-card relative rounded-2xl shadow-2xl">
+            <!-- Window Topbar -->
+            <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-500">chandan_profile.py</span>
+              <span class="font-mono text-[10px] text-emerald-400/90">● Ready</span>
+            </div>
+
+            <!-- Code Content -->
+            <pre class="p-5 font-mono text-[12px] sm:text-[13px] leading-relaxed overflow-x-auto text-slate-300"><code><span class="text-violet-400">class</span> <span class="text-sky-300 font-semibold">Engineer</span>:
+  <span class="text-slate-500"># B.Tech CSE (AI &amp; ML) · BCET</span>
+  name  = <span class="text-emerald-300">"Chandan Kumar"</span>
+  role  = <span class="text-emerald-300">"AI &amp; ML Engineer"</span>
+  stack = [
+    <span class="text-amber-200">"Python"</span>, <span class="text-amber-200">"PyTorch"</span>,
+    <span class="text-amber-200">"LangGraph"</span>, <span class="text-amber-200">"ChromaDB"</span>,
+  ]
+
+  <span class="text-violet-400">def</span> <span class="text-sky-300">focus</span>(<span class="text-indigo-300">self</span>):
+    <span class="text-violet-400">return</span> <span class="text-emerald-300">"Hybrid RAG &amp; Agents"</span></code></pre>
+
+            <!-- Footer Bar -->
+            <div class="grid grid-cols-3 border-t border-white/[0.07] divide-x divide-white/[0.07] text-center bg-white/[0.015]">
+              <div class="py-3 px-2">
+                <div class="font-display text-lg font-bold text-white">483</div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Contributions</div>
+              </div>
+              <div class="py-3 px-2">
+                <div class="font-display text-lg font-bold text-accentCyan">79d</div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Streak</div>
+              </div>
+              <div class="py-3 px-2">
+                <div class="font-display text-lg font-bold text-accentIndigo">10+</div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-500">Repos</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Featured Projects -->
-    <section id="projects" class="py-16 border-t border-ghBorder">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Featured Projects</h2>
-      <p class="text-gray-400 text-sm mb-10">Selected AI, RAG, and machine learning systems I've built.</p>
+    <!-- FEATURED PROJECTS (BENTO GRID) -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-white/[0.06]">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accentCyan mb-2">// Selected Work</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Featured Projects</h2>
+        </div>
+        <a href="https://github.com/ChandanGhub?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition">
+          View all repositories
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
 
-      <div class="grid gap-6 md:grid-cols-3">
-        <!-- Project 1 -->
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6 flex flex-col justify-between hover:border-ghBlue/60 transition">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Hero Bento Card: DeepReader_AI (spans 2 cols) -->
+        <article class="reveal spotlight-card md:col-span-2 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-8">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-semibold text-white">DeepReader_AI</h3>
-              <a href="https://github.com/ChandanGhub/DeepReader_AI" target="_blank" class="text-xs text-ghBlue hover:underline">Code &rarr;</a>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-sky-300 mb-3">
+                  ★ FLAGSHIP RAG ENGINE
+                </span>
+                <h3 class="font-display text-2xl font-bold text-white">DeepReader_AI</h3>
+              </div>
+              <a href="https://github.com/ChandanGhub/DeepReader_AI" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] px-3 py-1.5 text-xs font-medium text-slate-200 transition">
+                GitHub ↗
+              </a>
             </div>
-            <p class="text-sm text-gray-400 leading-relaxed mb-4">
-              Hybrid RAG document ingestion and retrieval engine featuring PDF parsing, smart chunking, schema modeling, and ChromaDB vector search.
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+              A hybrid Retrieval-Augmented Generation document ingestion &amp; search engine with structured PDF parsing, semantic chunking, schema modeling, and ChromaDB vector retrieval.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">ChromaDB</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Hybrid RAG</span>
-          </div>
-        </div>
 
-        <!-- Project 2 -->
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6 flex flex-col justify-between hover:border-ghBlue/60 transition">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-semibold text-white">RAG_project</h3>
-              <a href="https://github.com/ChandanGhub/RAG_project" target="_blank" class="text-xs text-ghBlue hover:underline">Code &rarr;</a>
+          <!-- Mini Visual RAG Pipeline Graphic -->
+          <div class="rounded-xl border border-white/[0.07] bg-obsidian/70 p-4 overflow-x-auto">
+            <div class="flex items-center justify-between gap-2 min-w-[380px] font-mono text-[11px]">
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-slate-300">pdf_parser.py</div>
+              <span class="text-sky-400">→</span>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-slate-300">chunker.py</div>
+              <span class="text-sky-400">→</span>
+              <div class="rounded-lg border border-indigo-400/40 bg-indigo-500/10 px-3 py-2 text-indigo-200">ChromaDB</div>
+              <span class="text-indigo-400">→</span>
+              <div class="rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-emerald-200">Hybrid Retrieval</div>
             </div>
-            <p class="text-sm text-gray-400 leading-relaxed mb-4">
-              Agentic RAG chatbot built with a LangGraph StateGraph and tool-calling backend for multi-step reasoning and retrieval.
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">ChromaDB</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Hybrid RAG</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">182 commits</span>
+          </div>
+        </article>
+
+        <!-- Bento Card: RAG_project -->
+        <article class="reveal spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="inline-flex items-center rounded-full border border-indigo-400/25 bg-indigo-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-indigo-300">
+                AGENTIC WORKFLOW
+              </span>
+              <a href="https://github.com/ChandanGhub/RAG_project" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white transition">
+                Code ↗
+              </a>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">RAG_project</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Stateful agentic RAG chatbot orchestrated with a LangGraph <code class="font-mono text-xs text-indigo-300">StateGraph</code> and tool-calling backend for multi-step retrieval.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">LangGraph</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">LLMs</span>
-          </div>
-        </div>
 
-        <!-- Project 3 -->
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6 flex flex-col justify-between hover:border-ghBlue/60 transition">
+          <div class="rounded-xl border border-white/[0.07] bg-obsidian/70 p-3 font-mono text-[11px] flex items-center justify-between text-slate-400">
+            <span class="text-indigo-300">Query</span><span>→</span>
+            <span class="rounded bg-indigo-500/15 px-2 py-0.5 text-indigo-200 border border-indigo-400/25">Tool Node</span><span>→</span>
+            <span class="text-emerald-300">Answer</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">LangGraph</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">LLMs</span>
+          </div>
+        </article>
+
+        <!-- Bento Card: public_ML_web_app -->
+        <article class="reveal spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-semibold text-white">public_ML_web_app</h3>
-              <a href="https://github.com/ChandanGhub/public_ML_web_app" target="_blank" class="text-xs text-ghBlue hover:underline">Code &rarr;</a>
+            <div class="flex items-start justify-between gap-3">
+              <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                ML WEB APP
+              </span>
+              <a href="https://github.com/ChandanGhub/public_ML_web_app" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white transition">
+                Code ↗
+              </a>
             </div>
-            <p class="text-sm text-gray-400 leading-relaxed mb-4">
-              End-to-end machine learning web application built for real-time interactive model inference and prediction.
+            <h3 class="mt-4 font-display text-xl font-bold text-white">public_ML_web_app</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              End-to-end machine learning web application for interactive diabetes and heart disease prediction using trained models.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Scikit-Learn</span>
-            <span class="px-2.5 py-1 rounded-md bg-ghDark border border-ghBorder text-gray-300">Web App</span>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Scikit-Learn</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Streamlit</span>
+          </div>
+        </article>
+
+        <!-- Bento Card: Breast Cancer Neural Net -->
+        <article class="reveal spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="inline-flex items-center rounded-full border border-violet-400/25 bg-violet-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-violet-300">
+                DEEP LEARNING
+              </span>
+              <a href="https://github.com/ChandanGhub/Breast-cancer-using-NEURAL-NETWORK" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white transition">
+                Code ↗
+              </a>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Breast Cancer NN</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Classification pipeline powered by a deep neural network architecture for high-accuracy medical feature prediction.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Neural Networks</span>
+          </div>
+        </article>
+
+        <!-- Bento Card: Open Source Contribution -->
+        <article class="reveal spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-amber-300">
+                OPEN SOURCE PR
+              </span>
+              <a href="https://github.com/swarnqaar/text-to-sql-agent" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white transition">
+                Repo ↗
+              </a>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">text-to-sql-agent</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Contributed <code class="font-mono text-xs text-amber-200">safety.py</code> guardrails to an agentic Text-to-SQL repository — my first open-source pull request.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Pull Request</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Safety</span>
+            <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">Python</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TECH STACK + MARQUEE -->
+    <section id="stack" class="py-16 sm:py-24 border-t border-white/[0.06]">
+      <div class="reveal mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accentIndigo mb-2">// Toolkit</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Tech Stack</h2>
+      </div>
+
+      <!-- Infinite Marquee Strip -->
+      <div class="reveal marquee-mask overflow-hidden mb-10 py-3 border-y border-white/[0.06] bg-white/[0.01]">
+        <div class="marquee-track gap-6 font-mono text-xs sm:text-sm text-slate-400">
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>Python</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-orange-400"></span>PyTorch (CUDA)</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>TensorFlow</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>LangGraph</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>ChromaDB</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>OpenCV</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>Scikit-Learn</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-sky-300"></span>React</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Node.js</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-green-400"></span>MongoDB</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>MySQL</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>Git &amp; GitHub</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>Python</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-orange-400"></span>PyTorch (CUDA)</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>TensorFlow</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>LangGraph</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>ChromaDB</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>OpenCV</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>Scikit-Learn</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-sky-300"></span>React</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Node.js</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-green-400"></span>MongoDB</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>MySQL</span>
+          <span class="flex items-center gap-2 whitespace-nowrap"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>Git &amp; GitHub</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="reveal spotlight-card rounded-2xl p-6 sm:p-7">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-accentCyan mb-5">AI / ML &amp; Agentic Systems</h3>
+          <div class="flex flex-wrap gap-2.5 text-sm">
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">Python</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">PyTorch (CUDA)</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">TensorFlow</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">LangGraph</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">ChromaDB</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">OpenCV</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-sky-400/50 transition">Scikit-Learn</span>
+          </div>
+        </div>
+
+        <div class="reveal spotlight-card rounded-2xl p-6 sm:p-7">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-accentViolet mb-5">Full-Stack &amp; Infrastructure</h3>
+          <div class="flex flex-wrap gap-2.5 text-sm">
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">React</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">Node.js</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">MongoDB</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">MySQL</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">REST APIs</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-slate-200 hover:border-violet-400/50 transition">Git &amp; GitHub</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section id="stack" class="py-16 border-t border-ghBorder">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Tech Stack</h2>
-      <p class="text-gray-400 text-sm mb-10">Tools and frameworks I use to build and ship.</p>
+    <!-- EDUCATION & HIGHLIGHTS -->
+    <section id="journey" class="py-16 sm:py-24 border-t border-white/[0.06]">
+      <div class="reveal mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 mb-2">// Background</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Education &amp; Highlights</h2>
+      </div>
 
-      <div class="grid gap-6 sm:grid-cols-2">
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-ghBlue mb-4">AI / ML & LLMs</h3>
-          <div class="flex flex-wrap gap-2 text-sm">
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">Python</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">PyTorch (CUDA)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">TensorFlow</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">LangGraph</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">ChromaDB</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">OpenCV</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">Scikit-Learn</span>
+      <div class="relative space-y-6 pl-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-sky-500/60 before:via-indigo-500/40 before:to-transparent">
+        <div class="reveal relative spotlight-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] top-7 h-3 w-3 rounded-full border-2 border-obsidian bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="font-display text-lg font-semibold text-white">B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</h3>
+            <span class="font-mono text-xs text-sky-300 bg-sky-400/10 border border-sky-400/25 px-2.5 py-0.5 rounded-full w-fit">MAKAUT</span>
           </div>
+          <p class="mt-1.5 text-sm text-slate-400">Bengal College of Engineering and Technology (BCET), Durgapur</p>
         </div>
 
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6">
-          <h3 class="text-sm font-semibold uppercase tracking-wider text-ghBlue mb-4">Full-Stack & Databases</h3>
-          <div class="flex flex-wrap gap-2 text-sm">
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">React</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">Node.js</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">MongoDB</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">MySQL</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">REST APIs</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ghDark border border-ghBorder">Git & GitHub</span>
+        <div class="reveal relative spotlight-card rounded-2xl p-6">
+          <span class="absolute -left-[25px] top-7 h-3 w-3 rounded-full border-2 border-obsidian bg-indigo-400 shadow-[0_0_12px_rgba(129,140,248,0.8)]"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="font-display text-lg font-semibold text-white">14th Bootcamp on Unmanned Aerial Systems &amp; Related Technology</h3>
+            <span class="font-mono text-xs text-indigo-300 bg-indigo-400/10 border border-indigo-400/25 px-2.5 py-0.5 rounded-full w-fit">NIT Durgapur</span>
           </div>
+          <p class="mt-1.5 text-sm text-slate-400">Hands-on engineering bootcamp focused on autonomous systems, sensors, and applied technology (Jul–Aug 2025).</p>
         </div>
       </div>
     </section>
 
-    <!-- Education & Highlights -->
-    <section id="education" class="py-16 border-t border-ghBorder">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Education & Highlights</h2>
-      <div class="space-y-6">
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-lg font-semibold text-white">B.Tech in Computer Science & Engineering (AI & ML)</h3>
-            <span class="text-xs text-ghBlue font-medium mt-1 sm:mt-0">MAKAUT</span>
-          </div>
-          <p class="text-sm text-gray-400 mt-1">Bengal College of Engineering and Technology (BCET), Durgapur</p>
-        </div>
+    <!-- CONTACT CTA -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-white/[0.06]">
+      <div class="reveal relative rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.015] p-8 sm:p-14 text-center overflow-hidden">
+        <div class="absolute inset-x-0 -top-24 h-48 bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-violet-500/20 blur-3xl pointer-events-none"></div>
 
-        <div class="bg-ghCard border border-ghBorder rounded-xl p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-lg font-semibold text-white">14th Bootcamp on Unmanned Aerial Systems & Related Technology</h3>
-            <span class="text-xs text-ghBlue font-medium mt-1 sm:mt-0">NIT Durgapur</span>
-          </div>
-          <p class="text-sm text-gray-400 mt-1">Hands-on technical bootcamp covering autonomous systems and applied engineering.</p>
-        </div>
-      </div>
-    </section>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accentCyan mb-3 relative">// Let's Build</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white relative">
+          Ready to work together?
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-400 max-w-lg mx-auto relative">
+          Whether you're hiring for an AI/ML role or want to collaborate on RAG pipelines and agentic systems, my inbox is open.
+        </p>
 
-    <!-- Contact -->
-    <section id="contact" class="py-16 border-t border-ghBorder text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Let's Connect</h2>
-      <p class="text-gray-400 text-sm max-w-md mx-auto mb-8">
-        Interested in collaborating on AI/ML projects or hiring for an internship/engineer role? Reach out directly.
-      </p>
-      <div class="flex justify-center flex-wrap gap-4">
-        <a href="mailto:chandankr03@yahoo.com" class="px-6 py-3 rounded-lg bg-ghAccent hover:bg-blue-600 text-white font-medium text-sm transition">
-          Email Me
-        </a>
-        <a href="https://linkedin.com/in/chandan1500" target="_blank" class="px-6 py-3 rounded-lg bg-ghCard hover:bg-gray-800 border border-ghBorder text-gray-200 font-medium text-sm transition">
-          LinkedIn
-        </a>
-        <a href="https://github.com/ChandanGhub" target="_blank" class="px-6 py-3 rounded-lg bg-ghCard hover:bg-gray-800 border border-ghBorder text-gray-200 font-medium text-sm transition">
-          GitHub
-        </a>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 relative">
+          <a href="mailto:chandankr03@yahoo.com" class="inline-flex items-center gap-2 rounded-xl bg-white text-obsidian px-6 py-3 text-sm font-semibold hover:bg-slate-200 transition">
+            Email Me
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <button id="copyEmailBtn" data-email="chandankr03@yahoo.com" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-5 py-3 text-sm font-medium text-slate-200 transition">
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+          <a href="https://www.linkedin.com/in/chandan1500" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-5 py-3 text-sm font-medium text-slate-200 transition">
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/ChandanGhub" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-5 py-3 text-sm font-medium text-slate-200 transition">
+            GitHub ↗
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-ghBorder py-8 text-center text-xs text-gray-500">
-    &copy; 2026 Chandan Kumar. Built with HTML & Tailwind CSS.
+  <footer class="border-t border-white/[0.06] py-8 px-6 text-center font-mono text-xs text-slate-500">
+    &copy; 2026 Chandan Kumar &middot; Crafted with HTML, Tailwind CSS &amp; coffee.
   </footer>
 
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Cursor-tracking spotlight on cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Smooth scroll reveal
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // One-click copy email
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyLabel = document.getElementById('copyEmailLabel');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = 'Copied! ✓';
+        setTimeout(() => { copyLabel.textContent = 'Copy Email'; }, 2000);
+      } catch {
+        copyLabel.textContent = email;
+      }
+    });
+  </script>
 </body>
 </html>
